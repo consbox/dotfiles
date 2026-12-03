@@ -1,0 +1,11 @@
+background     = "rgba(1d2021ff)"
+background_alt = "rgba(282828ff)"
+foreground     = "rgba(ebdbb2ff)"
+
+red     = "rgba(fb4934ff)"
+green   = "rgba(b8bb26ff)"
+yellow  = "rgba(fabd2fff)"
+blue    = "rgba(458588ff)"
+magenta = "rgba(b16286ff)"
+cyan    = "rgba(8ec07cff)"
+orange  = "rgba(fe8019ff)"
