@@ -12,6 +12,9 @@
 .config/emacs/eshell/
 .config/emacs/emms/
 .config/emacs/transient/
+.config/emacs/tramp
+.config/emacs/tree-sitter/
+.config/mpd/database
 custom-vars.el
 .mc-lists.el
 *~
