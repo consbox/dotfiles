@@ -1,0 +1,14 @@
+hypridle
+hyprland
+hyprlauncher
+hyprlock
+hyprshot
+hyprshutdown
+hyprpicker
+hyprpaper
+hyprpolkitagent
+playerctl
+fnott
+waybar
+mpd
+mpc

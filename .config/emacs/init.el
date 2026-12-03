@@ -173,7 +173,7 @@
 
 (defun my/gruvbox-theme-switcher ()
   (interactive)
-  (let ((dark 'gruvbox)
+  (let ((dark 'gruvbox-dark-hard)
 	(light 'gruvbox-light-hard))
     (cond ((memq dark custom-enabled-themes)
 	   (disable-theme dark)
@@ -188,7 +188,7 @@
   :ensure t
   :bind (("<f5>" . 'my/gruvbox-theme-switcher))
   :config
-  (load-theme 'gruvbox t)
+  (load-theme 'gruvbox-dark-hard t)
   (require 'whitespace)
   (set-face-attribute 'whitespace-space nil
 		      :foreground "#3c3836"))
