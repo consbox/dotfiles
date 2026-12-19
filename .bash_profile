@@ -1,5 +1,5 @@
 #!/bin/bash
 
-if test "$(tty)" = "/dev/tty1"; then
-    start-hyprland
+if [[ -f ~/.bashrc ]]; then
+    source ~/.bashrc
 fi
