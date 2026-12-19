@@ -38,10 +38,6 @@
 	       '(font . "DejaVu Sans Mono-16:bold:italic"))
   (add-hook 'prog-mode-hook (lambda ()
 			      (setq display-line-numbers 'relative)))
-  (add-to-list 'load-path (expand-file-name "lisp/" user-emacs-directory))
-
-  (require 'gptel-tools)
-  (require 'presets)
 
   ;; Move customization variables to a separate file and load it.
   (setq custom-file (expand-file-name "custom-vars.el" user-emacs-directory))
@@ -133,34 +129,6 @@
 
 (use-package system-packages
   :ensure t)
-
-(use-package gptel
-  :pin melpa
-  :ensure t
-  :bind (("C-c g l" . gptel)
-	 ("C-c g s" . gptel-send)
-	 ("C-c g r" . gptel-rewrite)
-	 ("C-c g m" . gptel-menu)
-	 ("C-c g a" . gptel-abort))
-  :custom ((gptel-log-level 'info)
-	   (gptel-track-media t)
-	   (gptel-temperature 0.3)
-	   (gptel-use-tools t)
-	   (gptel-default-mode 'org-mode)
-	   (gptel-system-prompt "You are a large language model living in Emacs.
- Your name is Fido, and you are a helpful assistant. Respond concisely.")
-	   (gptel-include-reasoning "*reasoning-log*"))
-  :hook ((gptel-post-stream . gptel-auto-scroll)
-	 (gptel-post-response-functions . gptel-end-of-response))
-  :config
-  (setq gptel-model 'gemma4:latest
-	gptel-backend (gptel-make-ollama "Fido"
-			:host "localhost:11469"
-			:stream t
-			:request-params
-			'(:keep_alive "15m"
-				      :options (:num_ctx 16384))
-			:models '(mannix/llama3.1-8b-abliterated:latest gemma4:latest))))
 
 (defun my/dired-icons-graphical-only ()
   (when (display-graphic-p)
