@@ -1,118 +1,94 @@
+@define-color fg        #d5c4a1;
+@define-color fg_bright #ebdbb2;
+@define-color muted     #928374;
+@define-color dim       #665c54;
+@define-color red       #fb4934;
+@define-color surface   #282828;
+@define-color border    #504945;
+
 * {
-    font-family: "DejaVu Sans Mono", "FontAwesome", monospace;
-    font-size: 16px;
+    font-family: "DejaVu Sans Mono",
+		 "Font Awesome 7 Free Solid",
+		 "Font Awesome 7 Brands",
+		 monospace;
+    font-size: 15px;
     min-height: 0;
 }
 
 window#waybar {
-    padding: 0 7px;
-    background-color: #1d2021;
-    color: #ebdbb2;
-    transition-property: background-color;
-    transition-duration: .5s;
+    background-color: transparent;
+    color: @fg;
+}
+
+.modules-left {
+    margin-left: 8px;
+}
+
+.modules-right {
+    margin-right: 8px;
 }
 
 /* Workspaces */
 
-#workspaces button {
-    background-image: none;
-    box-shadow: none;
-    padding: 1px 5px;
-    margin: 0 1px;
-    background-color: #282828;
-    color: #fbf1c7;
-    border: 1px solid #3c3836;
-    border-radius: 2px;
-}
-
+#workspaces button,
 #workspaces button:hover {
+    background-color: transparent;
     background-image: none;
     box-shadow: none;
-    background-color: #282828;
-    color: #fbf1c7;
-    border-color: #3c3836;
+    border: none;
+    border-radius: 0;
 }
 
-#workspaces button.focused,
-#workspaces button.active {
-    background-image: none;
-    box-shadow: none;
-    background-color: #282828;
-    color: #fbf1c7;
-    border: 1px solid #fe8019;
-    border-radius: 2px;
+#workspaces button {
+    padding: 3px 5px;
+    margin: 2px;
+    color: @fg;
+    letter-spacing: 0.3px;
+    transition-property: color;
+    transition-duration: 0.2s;
 }
 
 #workspaces button.empty {
-    background-image: none;
-    box-shadow: none;
-    background-color: #282828;
-    color: #a89984;
+    color: @dim;
+}
+
+#workspaces button:hover {
+    color: @fg_bright;
+}
+
+#workspaces button.active {
+    color: @fg_bright;
 }
 
 #workspaces button.urgent {
-    background-color: #cc241d;   /* Gruvbox Red */
-    color: #ebdbb2;
-    border-color: #fb4934;
+    color: @red;
 }
 
 /* Modules */
 
-#network {
-    padding: 1px 7px 1px 7px;
-    background-color: #458588;
-    color: #fbf1c7;
+#mpd,
+#pulseaudio,
+#clock,
+#language,
+#tray {
+    background-color: transparent;
+    padding: 0 8px;
+    color: @fg;
 }
 
-#network.disconnected {
-    background-color: #cc241d;
-    color: #fbf1c7;
-}
-
-#mpd {
-    min-width: 300px;
-    padding: 1px 7px 1px 7px;
-    background-color: #458588;
-    color: #fbf1c7;
-}
-
-#mpd.playing {
-    background-color: #689d61;
-}
-
-#mpd.paused {
-    background-color: #458588;
-}
-
-#mpd.stopped {
-    background-color: #d79921;
+#mpd.paused,
+#mpd.stopped,
+#pulseaudio.muted,
+#language {
+    color: @muted;
 }
 
 #mpd.disconnected {
-    background-color: #cc241d;
-}
-
-#pulseaudio {
-    padding: 1px 7px 1px 7px;
-    background-color: #689d6a;
-    color: #fbf1c7;
-}
-
-#pulseaudio.muted {
-    background-color: #b16286;
-    color: #fbf1c7;
+    color: @red;
 }
 
 #clock {
-    padding: 1px 7px 1px 7px;
-    background-color: #689d6a;
-    color: #fbf1c7;
-}
-
-#tray {
-    padding: 1px 7px 1px 7px;
-    background-color: #1d2021;
-    color: #fbf1c7;
+    letter-spacing: 0.3px;
 }
 
 #tray > .passive {
@@ -121,14 +97,6 @@ window#waybar {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background-color: #cc241d;
-}
-
-#language {
-    min-width: 20px;
-    padding: 1px 7px 1px 7px;
-    background-color: #458588;
-    color: #fbf1c7;
 }
 
 #battery,
@@ -142,8 +110,20 @@ window#waybar {
 #mode,
 #idle_inhibitor,
 #scratchpad,
+#network,
 #power-profiles-daemon {
-    padding: 1px 7px 1px 7px;
-    background-color: #458588;
-    color: #fbf1c7;
+    padding: 0 8px;
+    color: @fg;
+}
+
+/* Tooltips */
+
+tooltip {
+    background-color: @surface;
+    border: 1px solid @border;
+    border-radius: 2px;
+}
+
+tooltip label {
+    color: @fg;
 }
