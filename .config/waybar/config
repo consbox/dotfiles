@@ -35,6 +35,9 @@
     },
     "persistent-only": "true",
     "all-outputs": true,
+    "tooltips": {
+      "default": "{name}",
+    }
   },
 
   "mpd": {
