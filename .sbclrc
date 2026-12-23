@@ -1,0 +1,2 @@
+(setf *print-length* 200)
+(setf *print-level* 20)
