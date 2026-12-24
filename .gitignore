@@ -14,8 +14,11 @@
 .config/emacs/transient/
 .config/emacs/tramp
 .config/emacs/tree-sitter/
+.config/emacs/custom-vars.el
 .config/mpd/database
-custom-vars.el
+.config/mpd/sticker.sql
+.config/mpd/pid
+.config/mpd/playlists/
 .mc-lists.el
 *~
 *.elc
