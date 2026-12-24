@@ -26,12 +26,7 @@ hl.config({
 	    active_opacity   = 1.0,
 	    inactive_opacity = 1.0,
 
-	    shadow = {
-		enabled      = true,
-		range        = 4,
-		render_power = 3,
-		color        = 0xee1a1a1a,
-	    },
+	    shadow = { enabled = false },
 	},
 
 	animations = {
@@ -56,8 +51,6 @@ hl.animation({ leaf = "global",        enabled = true,  speed = 1.0, bezier = "d
 
 hl.animation({ leaf = "border",        enabled = true,  speed = 1.0, bezier = "quick" })
 hl.animation({ leaf = "borderangle",   enabled = true,  speed = 100.0, bezier = "quick", style = "loop"})
-hl.animation({ leaf = "shadowangle",   enabled = true,  speed = 100.0, bezier = "quick", style = "loop"})
-hl.animation({ leaf = "glowangle",     enabled = true,  speed = 100.0, bezier = "quick", style = "loop"})
 
 hl.animation({ leaf = "windows",       enabled = true,  speed = 1.0, bezier = "quick" })
 hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 1.0, bezier = "quick",          style = "popin" })
@@ -70,9 +63,14 @@ hl.animation({ leaf = "fade",          enabled = true,  speed = 0.5, bezier = "q
 hl.animation({ leaf = "layers",        enabled = true,  speed = 1.0, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn",      enabled = true,  speed = 1.0, bezier = "easeOutQuint",   style = "fade" })
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.0, bezier = "linear",         style = "fade" })
+
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.0, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.0, bezier = "almostLinear" })
 
 hl.animation({ leaf = "workspaces",    enabled = true,  speed = 0.5, bezier = "almostLinear",   style = "fade" })
 hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 0.5, bezier = "almostLinear",   style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 0.5, bezier = "almostLinear",   style = "fade" })
+
+hl.animation({ leaf = "specialWorkspace",    enabled = true, speed = 0.5, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 0.5, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 0.5, bezier = "almostLinear", style = "fade" })

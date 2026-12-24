@@ -6,6 +6,12 @@ hl.config({
 	repeat_delay = 250,
 	repeat_rate = 50,
 	follow_mouse = 2,
+
+	touchpad = {
+	    natural_scroll = true,
+	    tap_to_click = true,
+	    disable_while_typing = true,
+	},
     },
 
     cursor = {
@@ -13,5 +19,7 @@ hl.config({
 	inactive_timeout = 20.0,
 	no_warps = true,
     },
+
+
 
 })

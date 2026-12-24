@@ -13,6 +13,7 @@ hl.bind(MODKEY .. " + return", hl.dsp.exec_cmd(terminal))
 hl.bind(MODKEY .. " + e",      hl.dsp.exec_cmd(editor))
 hl.bind(MODKEY .. " + w",      hl.dsp.exec_cmd(browser))
 hl.bind(MODKEY .. " + d",      hl.dsp.exec_cmd(menu))
+hl.bind(MODKEY .. " + r",      hl.dsp.exec_cmd(file_manager))
 hl.bind(MODKEY .. " + l",      hl.dsp.exec_cmd("hyprlock"))
 hl.bind(MODKEY .. " + F12",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
@@ -20,6 +21,7 @@ hl.bind(MODKEY .. " + F12",
 hl.bind(MODKEY .. " + F10", hl.dsp.exec_cmd("hyprctl switchxkblayout current next"))
 
 hl.bind(MODKEY .. " + SHIFT" .. " + SPACE", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(MODKEY .. " + SHIFT" .. " + f",  hl.dsp.window.fullscreen({ action = "toggle" }))
 
 -- master layout
 hl.bind(MODKEY .. " + n", hl.dsp.layout("cyclenext noloop"))
@@ -29,7 +31,7 @@ hl.bind(MODKEY .. " + SHIFT + n", hl.dsp.layout("swapnext noloop"))
 hl.bind(MODKEY .. " + SHIFT + p", hl.dsp.layout("swapprev noloop"))
 
 hl.bind(MODKEY .. " + m", hl.dsp.layout("focusmaster"))
-hl.bind(MODKEY .. " + f ", hl.dsp.layout("swapwithmaster"))
+hl.bind(MODKEY .. " + f", hl.dsp.layout("swapwithmaster"))
 
 hl.bind(MODKEY .. " + a",       hl.dsp.layout("removemaster"))
 hl.bind(MODKEY .. " + SHIFT + a", hl.dsp.layout("addmaster"))
@@ -38,7 +40,7 @@ hl.bind(MODKEY .. " + SHIFT" .. " + comma", hl.dsp.layout("mfact -0.1"))
 hl.bind(MODKEY .. " + SHIFT" .. " + period", hl.dsp.layout("mfact +0.1"))
 
 -- screenshot
-hl.bind(MODKEY .. " + F9 ", hl.dsp.exec_cmd("hyprshot --mode region --output-folder ~/Pictures/screenshots/"))
+hl.bind(MODKEY .. " + F9", hl.dsp.exec_cmd("hyprshot --mode region --output-folder ~/Pictures/screenshots/"))
 
 -- switch between windows
 hl.bind(MODKEY .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -53,7 +55,7 @@ for i = 1, 10 do
     hl.bind(MODKEY .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(MODKEY .. " + TAB ", hl.dsp.focus({ workspace = "previous" }))
+hl.bind(MODKEY .. " + TAB", hl.dsp.focus({ workspace = "previous" }))
 
 -- Example special workspace (scratchpad)
 hl.bind(MODKEY .. " + S",         hl.dsp.workspace.toggle_special("magic"))
