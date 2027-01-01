@@ -67,7 +67,8 @@
     "tooltip-format-disconnected": "MPD (disconnected)",
     "title-len": 20,
     "on-click": "mpc toggle > /dev/null 2>&1",
-    "on-click-right": "mpc repeat > /dev/null 2>&1 && mpc single > /dev/null 2>&1"
+    "on-click-middle": "mpc single > /dev/null 2>&1",
+    "on-click-right": "mpc repeat > /dev/null 2>&1"
   },
 
   "pulseaudio": {
